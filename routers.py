@@ -96,7 +96,7 @@ async def load_currency(client: httpx.AsyncClient, item: dict) -> int:
             "enddate": end_date.isoformat(),
         }
     )
-    by_date = []
+    by_date = {}
     for point in data:
         day = datetime.date.fromisoformat(point["Date"][:10])
         by_date[day] = point["Cur_OfficialRate"]

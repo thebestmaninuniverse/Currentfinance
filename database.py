@@ -1,6 +1,6 @@
 import os
 from datetime import date, timedelta
-
+import datetime
 from dotenv import load_dotenv
 from sqlalchemy import Date, Float, Integer, String, UniqueConstraint, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -25,7 +25,7 @@ class Rates(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     code: Mapped[str] = mapped_column(String(3))
-    date: Mapped[Date] = mapped_column(date)
+    date: Mapped[datetime.date] = mapped_column(Date)
     per_byn: Mapped[float] = mapped_column(Float)
 
 #получение данных и sql запросы
